@@ -1,4 +1,12 @@
-from database import get_connection
+'''from database import get_connection
+
+connection = get_connection()
+
+if connection.is_connected():
+    print("MySQL connected successfully!")
+
+connection.close()'''
+
 from database import get_connection
 
 def add_tasks():
@@ -10,11 +18,11 @@ def add_tasks():
     cursor = connection.cursor()
 
     query = """
-    INSERT INTO tasks (title, description, priority, status)
-    VALUES (%s, %s, %s, %s)
+    INSERT INTO tasks (title, description, priority)
+    VALUES (%s, %s, %s)
     """
 
-    values = (title, description, priority, "Pending")
+    values = (title, description, priority)
 
     cursor.execute(query, values)
     connection.commit()

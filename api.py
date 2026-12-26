@@ -10,6 +10,7 @@ class Task(BaseModel):
     title: str = Field(..., min_length=1,max_length = 100 )
     description: str
     priority: Literal["high","medium","low"]
+    status:str="pending"
 
 @app.get("/")
 def home():
@@ -30,7 +31,7 @@ def add_task(task: Task):
         task.title,
         task.description,
         task.priority,
-        "Pending"
+       task.status
     )
 
     cursor.execute(query, values)
@@ -136,3 +137,19 @@ def delete_task(task_id: int):
     connection.close()
 
     return {"message": "task deletfed successfully!"}
+
+@app.get("/tasks/status/{status}")
+def get_tasks_by_status(status: str):
+
+    connection = get_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    query = "SELECT * FROM tasks WHERE status = %s"
+    cursor.execute(query, (status,))
+
+    tasks = cursor.fetchall()
+
+    cursor.close()
+    connection.close()
+
+    return tasks
